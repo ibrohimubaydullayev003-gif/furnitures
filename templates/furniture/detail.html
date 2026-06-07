@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ furniture.name }}</title>
+</head>
+<body>
+
+<h1>{{ furniture.name }}</h1>
+
+<img
+    src="{{ furniture.image.url }}"
+    width="300"
+>
+
+<p>{{ furniture.description }}</p>
+
+<p>{{ furniture.price }}</p>
+
+<a href="{% url 'home' %}">
+    Back
+</a>
+
+</body>
+</html>

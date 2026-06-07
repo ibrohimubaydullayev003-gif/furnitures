@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mebellar</title>
+</head>
+<body>
+
+<h1>Mebellar katalogi</h1>
+
+<a href="{% url 'signup' %}">Sign Up</a>
+<a href="{% url 'login' %}">Login</a>
+
+<form method="GET">
+    <input
+        type="text"
+        name="q"
+        placeholder="Search..."
+        value="{{ request.GET.q }}"
+    >
+
+    <button type="submit">
+        Search
+    </button>
+</form>
+
+<hr>
+
+{% for item in furnitures %}
+
+<div>
+    <h3>{{ item.name }}</h3>
+    <p>{{ item.price }} so'm</p>
+
+    <a href="{% url 'detail' item.pk %}">
+        Batafsil
+    </a>
+</div>
+
+<hr>
+
+{% empty %}
+
+<h3>Ma'lumot topilmadi</h3>
+
+{% endfor %}
+
+<div>
+
+{% if page_obj.has_previous %}
+<a href="?page=1">First</a>
+
+<a href="?page={{ page_obj.previous_page_number }}">
+    Previous
+</a>
+{% endif %}
+
+<span>
+    {{ page_obj.number }}
+    /
+    {{ page_obj.paginator.num_pages }}
+</span>
+
+{% if page_obj.has_next %}
+<a href="?page={{ page_obj.next_page_number }}">
+    Next
+</a>
+
+<a href="?page={{ page_obj.paginator.num_pages }}">
+    Last
+</a>
+{% endif %}
+
+</div>
+
+</body>
+</html>
